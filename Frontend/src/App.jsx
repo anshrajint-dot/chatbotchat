@@ -10,8 +10,8 @@ export default function App() {
   return (
     <div style={{ textAlign: "center" }}>
       <h1>💬 Chatbot - Gemini AI</h1>
-      <TextInput onReply={addChat} />
       <ChatBox chat={chat} />
+      <TextInput onReply={addChat} />
     </div>
   );
 }

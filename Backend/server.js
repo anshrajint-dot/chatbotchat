@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import multer from "multer";
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { GoogleGenAI } from "@google/genai";
 import dotenv from "dotenv";
 dotenv.config();
 
@@ -9,18 +9,19 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-const upload = multer();
+// const upload = multer();
 
-const genAI = new GoogleGenerativeAI(process.env.AIzaSyAJTY4SX7A4Qk5DBGPps1YkZmaKhP48XZQ);
+const ai = new GoogleGenAI({apiKey:process.env.GOOGLE_API_KEY});
 
-app.post("/voice", upload.single("audio"), async (req, res) => {
+app.post("/voice",async (req, res) => {
   try {
     const prompt = req.body.text;
-
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
-    const result = await model.generateContent(prompt);
-
-    res.json({ reply: result.response.text() });
+    console.log("Received prompt:", prompt);
+    const response = await ai.models.generateContent({
+    model: "gemini-2.5-flash",
+    contents: prompt,
+     });
+    res.json({ reply:response.text});
   } catch (err) {
     console.log("ERROR:", err);
     res.status(500).json({ error: err.toString() });
