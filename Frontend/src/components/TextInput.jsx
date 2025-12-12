@@ -11,6 +11,12 @@ export default function TextInput({ onReply }) {
     setMessage("");
   };
 
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      handleSend();
+    }
+  };
+
   return (
     <div style={{ marginTop: 20 }}>
       <input
@@ -18,6 +24,7 @@ export default function TextInput({ onReply }) {
         placeholder="Type your message..."
         value={message}
         onChange={(e) => setMessage(e.target.value)}
+        onKeyDown={handleKeyDown}   // <-- ENTER triggers send
         style={{
           width: "60%",
           padding: 10,

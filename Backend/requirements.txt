@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+openai
+python-dotenv
+faiss-cpu
+PyPDF2
+tqdm
+numpy
+scipy
